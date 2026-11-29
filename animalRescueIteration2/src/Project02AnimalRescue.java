@@ -9,6 +9,13 @@ public class Project02AnimalRescue {
         testAnimal.displayAnimalAnalysis();
         testAnimal2.displayAnimalAnalysis();
 
+        //create a RescueCenter to test if it works
+        RescueCenter testCenter = new RescueCenter("testCenter", 2);
+
+        //add the animals
+        testCenter.addAnimal(testAnimal);
+        testCenter.addAnimal(testAnimal2);
+
     }//end of main
 
 }//end of Project02AnimalRescue
@@ -76,7 +83,6 @@ class Animal {
 			return "large";
 
 		}else return "Xlarge";
-		
     }
 
     //displays all information for an animal
@@ -99,24 +105,27 @@ class RescueCenter {
     private Animal[] animals;
     private int animalCount;
 
-    public RescueCenter(String rescueName, int animalCount) {
+    public RescueCenter(String rescueName, int maxAnimals) {
 
         this.rescueName = rescueName;
-        this.animalCount = animalCount;
-        this.animals = new Animal[animalCount];
-        
+        this.animalCount = 0;
+        this.animals = new Animal[maxAnimals];  
     }
 
     public String getRescueName(){
 
         return this.rescueName;
-
     }
 
     public int getAnimalCount() {
 
         return this.animalCount;
-        
+    }
+
+    public void addAnimal(Animal animal) {
+
+        this.animals[this.animalCount] = animal;
+        this.animalCount++;
     }
 
 }//end RescueCenter
