@@ -1,4 +1,4 @@
-public class AnimalRescueCenterV2 {
+public class Project02AnimalRescue {
 
     public static void main(String[] args) {
 
@@ -11,7 +11,7 @@ public class AnimalRescueCenterV2 {
 
     }//end of main
 
-}//end of AnimalRescueCenterV2
+}//end of Project02AnimalRescue
 
 
 class Animal {
@@ -90,7 +90,7 @@ class Animal {
         System.out.println("Weekly Food Amount: " + this.calculateWeeklyFood());
     }
 
-}//end animal
+}//end Animal
 
 
 class RescueCenter {
@@ -99,4 +99,12 @@ class RescueCenter {
     private Animal[] animals;
     private int animalCount;
 
-}
+    public RescueCenter(String rescueName, int animalCount) {
+
+        this.rescueName = rescueName;
+        this.animalCount = animalCount;
+        this.animals = new Animal[animalCount];
+        
+    }
+
+}//end RescueCenter
