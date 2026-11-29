@@ -8,6 +8,8 @@ public class AnimalRescueCenterV2 {
         //print to verify data
         System.out.println("testAnimal data:" + "\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFood());
 
+        System.out.println("Weekly food: " + testAnimal.calculateWeeklyFood());
+
     }//end of main
 
 }//end of AnimalRescueCenterV2
@@ -46,6 +48,11 @@ class Animal {
     public double getDailyFood() {
 
         return this.dailyFood;
+    }
+
+    public double calculateWeeklyFood() {
+
+        return dailyFood * 7;
     }
 
 }//end animal
