@@ -4,19 +4,11 @@ public class AnimalRescueCenterV2 {
 
         //create an animal to test if the class works
         Animal testAnimal = new Animal("test", "dog", 100, 2);
+        Animal testAnimal2 = new Animal("test2", "cat", 3, 1);
 
-        //test that constructor works
-        System.out.println("\ntestAnimal data:" + "\n\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFoodAmount());
+        testAnimal.displayAnimalAnalysis();
+        testAnimal2.displayAnimalAnalysis();
 
-        //test getWeeklyFood
-        System.out.println("Weekly food: " + testAnimal.calculateWeeklyFood());
-
-        //test determineWeightCategory
-        System.out.println("Weight Category: " + testAnimal.determineWeightCategory());
-
-        //line break for readability
-        System.out.println();
-        
     }//end of main
 
 }//end of AnimalRescueCenterV2
@@ -29,6 +21,7 @@ class Animal {
     private double weight;
     private double dailyFoodAmount;
 
+    //constructor
     public Animal(String name, String species, double weight, double dailyFoodAmount) {
 
         this.name = name;
@@ -37,6 +30,7 @@ class Animal {
         this.dailyFoodAmount = dailyFoodAmount;
     }
 
+    //getters
     public String getName() {
 
         return this.name;
@@ -57,11 +51,13 @@ class Animal {
         return this.dailyFoodAmount;
     }
 
+    //calculates weekly food amount
     public double calculateWeeklyFood() {
 
         return dailyFoodAmount * 7;
     }
 
+    //determines the weight category of an animal
     public String determineWeightCategory() {
 
         //code adapted from iteration 1
@@ -81,6 +77,17 @@ class Animal {
 
 		}else return "Xlarge";
 		
+    }
+
+    //displays all information for an animal
+    public void displayAnimalAnalysis() {
+
+        System.out.println("\nName: " + this.name);
+        System.out.println("Species: " + this.species);
+        System.out.println("Weight: " + this.weight);
+        System.out.println("Weight Category: " + this.determineWeightCategory());
+        System.out.println("Daily Food Amount: " + this.dailyFoodAmount);
+        System.out.println("Weekly Food Amount: " + this.calculateWeeklyFood());
     }
 
 }//end animal
