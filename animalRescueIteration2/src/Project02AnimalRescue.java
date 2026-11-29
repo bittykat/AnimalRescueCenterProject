@@ -113,4 +113,10 @@ class RescueCenter {
 
     }
 
+    public int getAnimalCount() {
+
+        return this.animalCount;
+        
+    }
+
 }//end RescueCenter
