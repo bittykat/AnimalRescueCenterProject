@@ -91,3 +91,12 @@ class Animal {
     }
 
 }//end animal
+
+
+class RescueCenter {
+
+    private String rescueName;
+    private Animal[] animals;
+    private int animalCount;
+
+}
