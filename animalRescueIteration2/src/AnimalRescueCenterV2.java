@@ -3,12 +3,17 @@ public class AnimalRescueCenterV2 {
     public static void main(String[] args) {
 
         //create an animal to test if the class works
-        Animal testAnimal = new Animal("test", "dog", 1, 2);
+        Animal testAnimal = new Animal("test", "dog", 100, 2);
 
-        //print to verify data
+        //test that constructor works
         System.out.println("testAnimal data:" + "\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFood());
 
+        //test getWeeklyFood
         System.out.println("Weekly food: " + testAnimal.calculateWeeklyFood());
+
+        //test determineWeightCategory
+        System.out.println("Weight Category: " + testAnimal.determineWeightCategory());
+
 
     }//end of main
 
@@ -53,6 +58,27 @@ class Animal {
     public double calculateWeeklyFood() {
 
         return dailyFood * 7;
+    }
+
+    public String determineWeightCategory() {
+
+        //code adapted from iteration 1
+		
+        //multi way if else to determine weight category
+		if (this.weight < 20) {
+			
+			return "Small";
+			
+		}else if (this.weight >= 20 && this.weight < 50 ) {
+			
+			return "medium";
+			
+		}else if (this.weight >= 50 && this.weight < 100) {
+			
+			return "large";
+
+		}else return "Xlarge";
+		
     }
 
 }//end animal
