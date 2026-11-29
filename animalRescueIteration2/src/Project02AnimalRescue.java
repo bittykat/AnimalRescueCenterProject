@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 
 /*
- * Name: [Your Name]
+ * Name: [Katherine Shoemaker]
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
@@ -73,19 +73,19 @@ public class Project02AnimalRescue
 	// ================= ANALYSIS =================
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
-		rescue.displayAnimalResults();
+		//rescue.displayAnimalResults();
 
 		System.out.println("\n========== " + rescue.getRescueName() + " Food Analysis ==========");
 		System.out.println("Total number of animals: " + rescue.getAnimalCount());
-		System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
+		//System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
 
-		double average = rescue.calculateAverageDailyFood();
-		System.out.printf("Average daily food amount: %.2f cups%n", average);
-		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
+		//double average = rescue.calculateAverageDailyFood();
+		//System.out.printf("Average daily food amount: %.2f cups%n", average);
+		//rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
 		System.out.println("========================================");
 
 		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
-		rescue.writeAnimalsToFile(outputFileName);
+		//rescue.writeAnimalsToFile(outputFileName);
 	}
 
 	// ================= DISPLAY =================
@@ -186,6 +186,7 @@ class RescueCenter {
     private Animal[] animals;
     private int animalCount;
 
+    //constructor
     public RescueCenter(String rescueName, int maxAnimals) {
 
         this.rescueName = rescueName;
@@ -193,6 +194,7 @@ class RescueCenter {
         this.animals = new Animal[maxAnimals];  
     }
 
+    //getters
     public String getRescueName(){
 
         return this.rescueName;
@@ -203,10 +205,18 @@ class RescueCenter {
         return this.animalCount;
     }
 
+    //add animals to the center's array
     public void addAnimal(Animal animal) {
 
-        this.animals[this.animalCount] = animal;
-        this.animalCount++;
+        //only add an animal if the rescue center has space
+        if (animalCount < this.animals.length)
+        {
+            this.animals[this.animalCount] = animal;
+            this.animalCount++;
+
+        //else print an error message
+        }else System.out.println("Error: Rescue Center is full!");
+       
     }
 
 }//end RescueCenter
