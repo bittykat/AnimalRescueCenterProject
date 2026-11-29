@@ -22,6 +22,12 @@ public class Sandbox {
         //test if the error message works
         testCenter.addAnimal(testAnimal3);
 
+        //test calculate total weekly
+
+        System.out.println(testCenter.calculateTotalWeeklyFood());
+
+
+
 
     }
 

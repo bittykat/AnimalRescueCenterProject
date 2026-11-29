@@ -219,11 +219,26 @@ class RescueCenter {
        
     }
 
+    public double calculateTotalWeeklyFood() {
+
+        double totalWeekly = 0;
+
+        //run through this.animals, get each animal's dalyFoodAmount, and total it
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            totalWeekly += this.animals[i].getDailyFoodAmount();
+        }
+
+        //multiply by 7 and return
+        return totalWeekly * 7;
+
+    }
+
     //to do:
-    //displayAnimalResults(): void
-    //calculateTotalWeeklyFood(): double
     //calculateAverageDailyFood(): double
     //displayAnimalsAtOrAboveAverageDailyFood(average: double): void
     //writeAnimalsToFile(fileName: String): void {throws FileNotFoundException}
+    //public void displayAnimalResults()
+    
 
 }//end RescueCenter
