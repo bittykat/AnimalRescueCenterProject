@@ -216,7 +216,6 @@ class RescueCenter {
 
         //else print an error message
         }else System.out.println("Error: Rescue Center is full!");
-       
     }
 
     public double calculateTotalWeeklyFood() {
@@ -226,16 +225,39 @@ class RescueCenter {
         //run through this.animals, get each animal's dalyFoodAmount, and total it
         for (int i = 0; i < this.animals.length; i++)
         {
-            totalWeekly += this.animals[i].getDailyFoodAmount();
+            //only add if there is an animal at the index
+            if (this.animals[i] != null)
+            {
+                totalWeekly += this.animals[i].getDailyFoodAmount();
+            }
+            
         }
 
         //multiply by 7 and return
         return totalWeekly * 7;
+    }
 
+    public double calculateAverageDailyFood() {
+
+        double avgDaily = 0;
+
+        //run through this.animals, get each animal's dalyFoodAmount, and total it
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            //only add if there is an animal at the index
+            if (this.animals[i] != null)
+            {
+                avgDaily += this.animals[i].getDailyFoodAmount();
+            }
+            
+        }
+
+        //divide by the amount of animals and return
+        avgDaily =  avgDaily / (this.animalCount);
+        return avgDaily;
     }
 
     //to do:
-    //calculateAverageDailyFood(): double
     //displayAnimalsAtOrAboveAverageDailyFood(average: double): void
     //writeAnimalsToFile(fileName: String): void {throws FileNotFoundException}
     //public void displayAnimalResults()

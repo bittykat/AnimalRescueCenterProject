@@ -23,8 +23,10 @@ public class Sandbox {
         testCenter.addAnimal(testAnimal3);
 
         //test calculate total weekly
-
         System.out.println(testCenter.calculateTotalWeeklyFood());
+
+        //test averageDailyFood
+        System.out.println(testCenter.calculateAverageDailyFood());
 
 
 
