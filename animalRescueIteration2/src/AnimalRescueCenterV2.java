@@ -6,7 +6,7 @@ public class AnimalRescueCenterV2 {
         Animal testAnimal = new Animal("test", "dog", 100, 2);
 
         //test that constructor works
-        System.out.println("testAnimal data:" + "\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFood());
+        System.out.println("\ntestAnimal data:" + "\n\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFoodAmount());
 
         //test getWeeklyFood
         System.out.println("Weekly food: " + testAnimal.calculateWeeklyFood());
@@ -14,7 +14,9 @@ public class AnimalRescueCenterV2 {
         //test determineWeightCategory
         System.out.println("Weight Category: " + testAnimal.determineWeightCategory());
 
-
+        //line break for readability
+        System.out.println();
+        
     }//end of main
 
 }//end of AnimalRescueCenterV2
@@ -25,14 +27,14 @@ class Animal {
     private String name;
     private String species;
     private double weight;
-    private double dailyFood;
+    private double dailyFoodAmount;
 
-    public Animal(String name, String species, double weight, double dailyFood) {
+    public Animal(String name, String species, double weight, double dailyFoodAmount) {
 
         this.name = name;
         this.species = species;
         this.weight = weight;
-        this.dailyFood = dailyFood;
+        this.dailyFoodAmount = dailyFoodAmount;
     }
 
     public String getName() {
@@ -50,14 +52,14 @@ class Animal {
         return this.weight;
     }
 
-    public double getDailyFood() {
+    public double getDailyFoodAmount() {
 
-        return this.dailyFood;
+        return this.dailyFoodAmount;
     }
 
     public double calculateWeeklyFood() {
 
-        return dailyFood * 7;
+        return dailyFoodAmount * 7;
     }
 
     public String determineWeightCategory() {
