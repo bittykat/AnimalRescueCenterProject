@@ -3,10 +3,10 @@ public class AnimalRescueCenterV2 {
     public static void main(String[] args) {
 
         //create an animal to test if the class works
-        Animal testAnimal = new Animal("test", 1, 2);
+        Animal testAnimal = new Animal("test", "dog", 1, 2);
 
         //print to verify data
-        System.out.println("testAnimal data:" + "\nName: " + testAnimal.getName() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFood());
+        System.out.println("testAnimal data:" + "\nName: " + testAnimal.getName() + "\nSpecies: " + testAnimal.getSpecies() + "\nWeight: " + testAnimal.getWeight() + "\nDaily food: " + testAnimal.getDailyFood());
 
     }//end of main
 
@@ -20,7 +20,7 @@ class Animal {
     private double weight;
     private double dailyFood;
 
-    public Animal(String name, double weight, double dailyFood) {
+    public Animal(String name, String species, double weight, double dailyFood) {
 
         this.name = name;
         this.weight = weight;
