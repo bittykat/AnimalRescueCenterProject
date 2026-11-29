@@ -27,6 +27,10 @@ public class Sandbox {
 
         //test averageDailyFood
         System.out.println(testCenter.calculateAverageDailyFood());
+        double avg = testCenter.calculateAverageDailyFood();
+
+        //test display at or above average
+        testCenter.displayAnimalsAtOrAboveAverageDailyFood(avg);
 
 
 

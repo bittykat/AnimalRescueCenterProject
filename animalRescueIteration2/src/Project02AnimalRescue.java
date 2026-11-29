@@ -74,14 +74,13 @@ public class Project02AnimalRescue
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
 		//rescue.displayAnimalResults();
-
 		System.out.println("\n========== " + rescue.getRescueName() + " Food Analysis ==========");
 		System.out.println("Total number of animals: " + rescue.getAnimalCount());
-		//System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
+		System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
 
-		//double average = rescue.calculateAverageDailyFood();
-		//System.out.printf("Average daily food amount: %.2f cups%n", average);
-		//rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
+	    double average = rescue.calculateAverageDailyFood();
+		System.out.printf("Average daily food amount: %.2f cups%n", average);
+		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
 		System.out.println("========================================");
 
 		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
@@ -257,8 +256,21 @@ class RescueCenter {
         return avgDaily;
     }
 
+    public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
+
+        System.out.println("Animals at or above the average daily food amount: ");
+
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            if (this.animals[i].getDailyFoodAmount() >= average)
+            {
+               System.out.println(this.animals[i].getName() + ": " + this.animals[i].getDailyFoodAmount() + " cups");
+            }
+            
+        }
+    }
+
     //to do:
-    //displayAnimalsAtOrAboveAverageDailyFood(average: double): void
     //writeAnimalsToFile(fileName: String): void {throws FileNotFoundException}
     //public void displayAnimalResults()
     
