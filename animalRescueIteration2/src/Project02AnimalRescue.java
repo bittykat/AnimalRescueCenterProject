@@ -219,4 +219,11 @@ class RescueCenter {
        
     }
 
+    //to do:
+    //displayAnimalResults(): void
+    //calculateTotalWeeklyFood(): double
+    //calculateAverageDailyFood(): double
+    //displayAnimalsAtOrAboveAverageDailyFood(average: double): void
+    //writeAnimalsToFile(fileName: String): void {throws FileNotFoundException}
+
 }//end RescueCenter
