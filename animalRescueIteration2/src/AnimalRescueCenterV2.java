@@ -16,6 +16,7 @@ public class AnimalRescueCenterV2 {
 class Animal {
 
     private String name;
+    private String species;
     private double weight;
     private double dailyFood;
 
@@ -29,6 +30,11 @@ class Animal {
     public String getName() {
 
         return this.name;
+    }
+
+    public String getSpecies() {
+
+        return this.species;
     }
 
     public double getWeight() {
