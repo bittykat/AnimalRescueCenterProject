@@ -73,7 +73,7 @@ public class Project02AnimalRescue
 	// ================= ANALYSIS =================
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
-		//rescue.displayAnimalResults();
+		rescue.displayAnimalResults();
 		System.out.println("\n========== " + rescue.getRescueName() + " Food Analysis ==========");
 		System.out.println("Total number of animals: " + rescue.getAnimalCount());
 		System.out.printf("Total weekly food required: %.2f cups%n", rescue.calculateTotalWeeklyFood());
@@ -214,7 +214,7 @@ class RescueCenter {
             this.animalCount++;
 
         //else print an error message
-        }else System.out.println("Error: Rescue Center is full!");
+        }else System.out.println(this.rescueName +" is full. Can't add " + animal.getName());
     }
 
     public double calculateTotalWeeklyFood() {
@@ -258,10 +258,13 @@ class RescueCenter {
 
     public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
 
+        //announce purpose
         System.out.println("Animals at or above the average daily food amount: ");
 
+        //step through the array
         for (int i = 0; i < this.animals.length; i++)
         {
+            //if an animal eats more than the avg, print
             if (this.animals[i].getDailyFoodAmount() >= average)
             {
                System.out.println(this.animals[i].getName() + ": " + this.animals[i].getDailyFoodAmount() + " cups");
@@ -270,9 +273,28 @@ class RescueCenter {
         }
     }
 
-    //to do:
-    //writeAnimalsToFile(fileName: String): void {throws FileNotFoundException}
-    //public void displayAnimalResults()
+    public void displayAnimalResults() {
+
+        //display rescue center information
+        System.out.println("========== Animal " + this.rescueName + " Summary ==========");
+        System.out.println("\nRescue name: " + this.rescueName);
+        System.out.println("Maximum number of animals: " + this.animals.length);
+        System.out.println("Current number of animals: " + this.animalCount + "\n");
+
+        //display a summary for each animal
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            this.animals[i].displayAnimalAnalysis();
+            System.out.println("\n----------------------------------------\n");
+            
+        }
+
+    }
+
+    public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
+
+    }
+    
     
 
 }//end RescueCenter
