@@ -82,7 +82,7 @@ class Animal {
     //displays all information for an animal
     public void displayAnimalAnalysis() {
 
-        System.out.println("\nName: " + this.name);
+        System.out.println("Name: " + this.name);
         System.out.println("Species: " + this.species);
         System.out.println("Weight: " + this.weight);
         System.out.println("Weight Category: " + this.determineWeightCategory());
@@ -105,6 +105,12 @@ class RescueCenter {
         this.animalCount = animalCount;
         this.animals = new Animal[animalCount];
         
+    }
+
+    public String getRescueName(){
+
+        return this.rescueName;
+
     }
 
 }//end RescueCenter
