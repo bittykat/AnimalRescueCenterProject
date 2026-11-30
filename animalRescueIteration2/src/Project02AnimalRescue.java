@@ -170,10 +170,10 @@ class Animal {
 
         System.out.println("Name: " + this.name);
         System.out.println("Species: " + this.species);
-        System.out.println("Weight: " + this.weight);
+        System.out.println("Weight: " + this.weight + " lbs");
         System.out.println("Weight Category: " + this.determineWeightCategory());
-        System.out.println("Daily Food Amount: " + this.dailyFoodAmount);
-        System.out.println("Weekly Food Amount: " + this.calculateWeeklyFood());
+        System.out.println("Daily Food Amount: " + this.dailyFoodAmount + " cups");
+        System.out.println("Weekly Food Amount: " + this.calculateWeeklyFood() + " cups");
     }
 
 }//end Animal
@@ -303,7 +303,7 @@ class RescueCenter {
 
         //RescueCenter info
 		fileWriter.println("========== Animal " + this.rescueName + " Summary ==========");
-        fileWriter.println("\nRescue name: " + this.rescueName);
+        fileWriter.println("Rescue name: " + this.rescueName);
         fileWriter.println("Maximum number of animals: " + this.animals.length);
         fileWriter.println("Current number of animals: " + this.animalCount + "\n");
 
@@ -312,29 +312,45 @@ class RescueCenter {
         {
             fileWriter.println("Name: " + this.animals[i].getName());
             fileWriter.println("Species: " + this.animals[i].getSpecies());
-            fileWriter.println("Weight: " + this.animals[i].getWeight());
-            fileWriter.println("Weight Category: " + this.animals[i].determineWeightCategory());
-            fileWriter.println("Daily Food Amount: " + this.animals[i].getDailyFoodAmount());
-            fileWriter.println("Weekly Food Amount: " + this.animals[i].calculateWeeklyFood());
-            fileWriter.println("\n----------------------------------------\n");
+            fileWriter.printf("Weight: %.2f " , this.animals[i].getWeight());
+            fileWriter.print(" lbs");
+            fileWriter.println("\nWeight Category: " + this.animals[i].determineWeightCategory());
+            fileWriter.printf("Daily Food Amount: %.2f" , this.animals[i].getDailyFoodAmount()); 
+            fileWriter.print(" cups\n");
+            fileWriter.printf("Weekly Food Amount: %.2f" , this.animals[i].calculateWeeklyFood());
+            fileWriter.print(" cups\n");
 
+            //weird clunky formatting if else
+            if (i < this.animals.length - 1)
+            {
+                fileWriter.println("\n----------------------------------------\n");
+            } else fileWriter.println("\n========================================\n");
         }
 
-        //at or above average
-        System.out.println("Animals at or above the average daily food amount: ");
-
+        //food analysis 
         double average = this.calculateAverageDailyFood();
 
+        fileWriter.println("========== " + this.getRescueName() + " Food Analysis ==========");
+        fileWriter.println("Total number of animals: " + this.animalCount);
+        fileWriter.printf("Total weekly food required: %.2f" , this.calculateTotalWeeklyFood());
+        fileWriter.printf("\nAverage daily food amount: %.2f " , average, " cups");
+
+        //at or above average
+        fileWriter.println("\nAnimals at or above the average daily food amount: ");
         //step through the array
         for (int i = 0; i < this.animals.length; i++)
         {
             //if an animal eats more than the avg, print
             if (this.animals[i].getDailyFoodAmount() >= average)
             {
-               fileWriter.println(this.animals[i].getName() + ": " + this.animals[i].getDailyFoodAmount() + " cups");
+                fileWriter.print(this.animals[i].getName());
+                fileWriter.printf(": %.2f", this.animals[i].getDailyFoodAmount(), " cups");
             }
             
         }
+
+        //final little line thing
+        fileWriter.println("\n========================================");
 
 
 		//close the PrintWriter
