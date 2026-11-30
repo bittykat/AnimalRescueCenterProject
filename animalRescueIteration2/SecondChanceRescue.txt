@@ -1,0 +1,33 @@
+========== Animal Second Chance Rescue Summary ==========
+
+Rescue name: Second Chance Rescue
+Maximum number of animals: 3
+Current number of animals: 3
+
+Name: Luna
+Species: Dog
+Weight: 20.0
+Weight Category: medium
+Daily Food Amount: 1.5
+Weekly Food Amount: 10.5
+
+----------------------------------------
+
+Name: Pip
+Species: Bird
+Weight: 0.8
+Weight Category: Small
+Daily Food Amount: 0.1
+Weekly Food Amount: 0.7000000000000001
+
+----------------------------------------
+
+Name: Rex
+Species: Dog
+Weight: 100.0
+Weight Category: Xlarge
+Daily Food Amount: 3.0
+Weekly Food Amount: 21.0
+
+----------------------------------------
+

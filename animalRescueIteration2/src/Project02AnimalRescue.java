@@ -84,7 +84,7 @@ public class Project02AnimalRescue
 		System.out.println("========================================");
 
 		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
-		//rescue.writeAnimalsToFile(outputFileName);
+		rescue.writeAnimalsToFile(outputFileName);
 	}
 
 	// ================= DISPLAY =================
@@ -292,6 +292,53 @@ class RescueCenter {
     }
 
     public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
+
+        //create or overwrite file
+		File outputFile = new File(fileName);
+		
+		//create a PrintWriter object
+		PrintWriter fileWriter = new PrintWriter(outputFile);
+
+		//write the information to the file
+
+        //RescueCenter info
+		fileWriter.println("========== Animal " + this.rescueName + " Summary ==========");
+        fileWriter.println("\nRescue name: " + this.rescueName);
+        fileWriter.println("Maximum number of animals: " + this.animals.length);
+        fileWriter.println("Current number of animals: " + this.animalCount + "\n");
+
+        //animals info
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            fileWriter.println("Name: " + this.animals[i].getName());
+            fileWriter.println("Species: " + this.animals[i].getSpecies());
+            fileWriter.println("Weight: " + this.animals[i].getWeight());
+            fileWriter.println("Weight Category: " + this.animals[i].determineWeightCategory());
+            fileWriter.println("Daily Food Amount: " + this.animals[i].getDailyFoodAmount());
+            fileWriter.println("Weekly Food Amount: " + this.animals[i].calculateWeeklyFood());
+            fileWriter.println("\n----------------------------------------\n");
+
+        }
+
+        //at or above average
+        System.out.println("Animals at or above the average daily food amount: ");
+
+        double average = this.calculateAverageDailyFood();
+
+        //step through the array
+        for (int i = 0; i < this.animals.length; i++)
+        {
+            //if an animal eats more than the avg, print
+            if (this.animals[i].getDailyFoodAmount() >= average)
+            {
+               fileWriter.println(this.animals[i].getName() + ": " + this.animals[i].getDailyFoodAmount() + " cups");
+            }
+            
+        }
+
+
+		//close the PrintWriter
+		fileWriter.close();
 
     }
     
