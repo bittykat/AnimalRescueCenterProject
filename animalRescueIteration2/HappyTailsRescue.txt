@@ -1,0 +1,57 @@
+========== Animal Happy Tails Rescue Summary ==========
+Rescue name: Happy Tails Rescue
+Maximum number of animals: 5
+Current number of animals: 5
+
+Name: Max
+Species: Dog
+Weight: 13.00  lbs
+Weight Category: Small
+Daily Food Amount: 1.50 cups
+Weekly Food Amount: 10.50 cups
+
+----------------------------------------
+
+Name: Crackers
+Species: Bird
+Weight: 1.00  lbs
+Weight Category: Small
+Daily Food Amount: 0.15 cups
+Weekly Food Amount: 1.05 cups
+
+----------------------------------------
+
+Name: Spike
+Species: Dog
+Weight: 17.00  lbs
+Weight Category: Small
+Daily Food Amount: 2.00 cups
+Weekly Food Amount: 14.00 cups
+
+----------------------------------------
+
+Name: Alador
+Species: Cat
+Weight: 8.00  lbs
+Weight Category: Small
+Daily Food Amount: 0.60 cups
+Weekly Food Amount: 4.20 cups
+
+----------------------------------------
+
+Name: SwimShady
+Species: fish
+Weight: 0.10  lbs
+Weight Category: Small
+Daily Food Amount: 0.01 cups
+Weekly Food Amount: 0.07 cups
+
+========================================
+
+========== Happy Tails Rescue Food Analysis ==========
+Total number of animals: 5
+Total weekly food required: 29.82
+Average daily food amount: 0.85 
+Animals at or above the average daily food amount: 
+Max: 1.50Spike: 2.00
+========================================

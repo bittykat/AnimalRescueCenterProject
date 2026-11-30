@@ -1,0 +1,5 @@
+Max Dog 13.0 1.50
+Crackers Bird 1 0.15
+Spike Dog 17.0 2.00
+Alador Cat 8.0 0.60
+SwimShady fish 0.1 0.01
