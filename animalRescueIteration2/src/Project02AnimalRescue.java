@@ -100,7 +100,9 @@ public class Project02AnimalRescue
 	}
 }
 
-
+//animal class, stores information about an animal in an object (name, species, weight, daily food intake)
+//has methods to return animal instance information
+//has methods to caluculate weight class and weekly food intake of an animal
 class Animal {
 
     private String name;
@@ -178,7 +180,9 @@ class Animal {
 
 }//end Animal
 
-
+//Rescue center class
+//stores Animal objects in an array
+//contains methods to get information from each animal, generate a summary, and write a summary to a file using a specific format
 class RescueCenter {
 
     private String rescueName;
@@ -217,6 +221,7 @@ class RescueCenter {
         }else System.out.println(this.rescueName +" is full. Can't add " + animal.getName());
     }
 
+    //calculates weekly food requirements for a rescue
     public double calculateTotalWeeklyFood() {
 
         double totalWeekly = 0;
@@ -236,6 +241,7 @@ class RescueCenter {
         return totalWeekly * 7;
     }
 
+    //calculates the average daily food intake for a rescue
     public double calculateAverageDailyFood() {
 
         double avgDaily = 0;
@@ -256,6 +262,7 @@ class RescueCenter {
         return avgDaily;
     }
 
+    //displays animals that eat an above average amount to the console
     public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
 
         //announce purpose
