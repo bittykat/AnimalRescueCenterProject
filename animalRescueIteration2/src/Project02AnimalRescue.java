@@ -351,13 +351,14 @@ class RescueCenter {
             if (this.animals[i].getDailyFoodAmount() >= average)
             {
                 fileWriter.print(this.animals[i].getName());
-                fileWriter.printf(": %.2f", this.animals[i].getDailyFoodAmount(), " cups");
+                fileWriter.printf(": %.2f", this.animals[i].getDailyFoodAmount());
+                fileWriter.println(" cups");
             }
             
         }
 
         //final little line thing
-        fileWriter.println("\n========================================");
+        fileWriter.println("========================================");
 
 
 		//close the PrintWriter

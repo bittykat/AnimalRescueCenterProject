@@ -35,5 +35,5 @@ Total number of animals: 3
 Total weekly food required: 32.20
 Average daily food amount: 1.53 
 Animals at or above the average daily food amount: 
-Rex: 3.00
+Rex: 3.00 cups
 ========================================

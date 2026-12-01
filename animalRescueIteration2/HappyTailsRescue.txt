@@ -53,5 +53,6 @@ Total number of animals: 5
 Total weekly food required: 29.82
 Average daily food amount: 0.85 
 Animals at or above the average daily food amount: 
-Max: 1.50Spike: 2.00
+Max: 1.50 cups
+Spike: 2.00 cups
 ========================================
